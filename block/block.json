@@ -13,6 +13,10 @@
 		"anchor": true,
 		"html": false,
 		"className": true,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
 		"typography": {
 			"fontSize": true,
 			"lineHeight": true,
@@ -24,9 +28,11 @@
 		}
 	},
 	"attributes": {
-		"entries": { "type": "string", "source": "html", "selector": ".hanging-indent", "multiline": "li", "default": "" },
+		"entries": { "type": "string", "source": "html", "selector": "ol,ul", "multiline": "li", "default": "" },
 		"listType": { "type": "string", "default": "numbered" },
+		"start": { "type": "number", "default": 1 },
 		"indent": { "type": "number", "default": 2.5 },
+		"blockIndent": { "type": "number", "default": 0 },
 		"gap": { "type": "number", "default": 0.75 },
 		"anchorPrefix": { "type": "string", "default": "" }
 	},

@@ -121,8 +121,15 @@ function hanging_indent_render( $attributes, $content ) {
 
 	$prefix = isset( $attributes['anchorPrefix'] ) ? sanitize_html_class( $attributes['anchorPrefix'] ) : '';
 
+	// Anchors echo the DISPLAYED number, so a list that begins at 5 gets ids
+	// 5, 6, 7… matching the visible markers (and the <ol start> attribute).
+	$start = isset( $attributes['start'] ) ? (int) $attributes['start'] : 1;
+	if ( $start < 1 ) {
+		$start = 1;
+	}
+
 	$tags = new WP_HTML_Tag_Processor( $content );
-	$n    = 0;
+	$n    = $start - 1;
 	while ( $tags->next_tag( array( 'tag_name' => 'LI' ) ) ) {
 		if ( $tags->is_tag_closer() ) {
 			continue;
