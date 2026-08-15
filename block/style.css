@@ -1,0 +1,52 @@
+/**
+ * Hanging Indent — shared front-end + editor styles.
+ *
+ * The whole hanging-indent mechanism lives here, driven by two custom
+ * properties set inline by save():
+ *   --hanging-indent-depth  how far wrapped lines hang in (em)
+ *   --hanging-indent-gap    vertical space between entries (em)
+ *
+ * Numbered lists keep native <ol> markers (which already hang wrapped lines
+ * under the text); unnumbered lists build the hang by hand.
+ */
+
+.hanging-indent {
+	margin-top: 0;
+	margin-bottom: 0;
+	max-width: 100%;
+}
+
+/* Space between entries (both list styles); no trailing gap after the last. */
+.hanging-indent li {
+	margin: 0 0 var( --hanging-indent-gap, 0.75em );
+}
+
+.hanging-indent li:last-child {
+	margin-bottom: 0;
+}
+
+/* =========================================================================
+ * NUMBERED: real <ol> markers. With list-style-position: outside (the
+ * default), the number sits in the list's padding and wrapped lines align
+ * under the text — a hanging indent for free. The padding is the hang depth.
+ * ========================================================================= */
+
+ol.hanging-indent {
+	list-style-position: outside;
+	padding-left: var( --hanging-indent-depth, 2.5em );
+}
+
+/* =========================================================================
+ * UNNUMBERED: no markers, so create the hang with a negative first-line
+ * indent pulled back by an equal left padding. First line flush, rest hang.
+ * ========================================================================= */
+
+ul.hanging-indent.is-plain {
+	list-style: none;
+	padding-left: 0;
+}
+
+ul.hanging-indent.is-plain li {
+	padding-left: var( --hanging-indent-depth, 2em );
+	text-indent: calc( -1 * var( --hanging-indent-depth, 2em ) );
+}

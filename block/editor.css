@@ -1,0 +1,11 @@
+/**
+ * Hanging Indent — editor-only tweaks.
+ *
+ * Keep the block's own wrapper from adding chrome that would throw off the
+ * hanging-indent preview, so the canvas closely matches the front end.
+ */
+
+.wp-block[data-type="hanging-indent/hanging-indent"] {
+	margin-top: 0;
+	margin-bottom: 0;
+}

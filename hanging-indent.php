@@ -1,0 +1,135 @@
+<?php
+/**
+ * Plugin Name: Hanging Indent
+ * Description: A Hanging Indent block for bibliographies and reference lists. Numbered or unnumbered, with proper hanging indents, and an anchor on every numbered entry so citation links in your article can jump straight to it.
+ * Version: 1.0.0
+ * Author: Kenneth Raymond
+ * Requires at least: 6.4
+ * Requires PHP: 7.4
+ * License: GPLv2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain: hanging-indent
+ *
+ * No build step: the editor script is authored in plain ES (global wp.* APIs),
+ * registered here with explicit dependencies so load order is correct.
+ *
+ * @package HangingIndent
+ */
+
+/*
+ * Hanging Indent
+ * Copyright (C) 2026 Kenneth Raymond
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along
+ * with this program; if not, write to the Free Software Foundation, Inc.,
+ * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'HANGING_INDENT_VER', '1.0.0' );
+
+/**
+ * Register scripts/styles, then the block from its block.json.
+ *
+ * block.json references these handles (not file: paths) so we can supply the
+ * wp-* dependency array manually, which is what a no-build block needs in
+ * place of the *.asset.php a build would have generated.
+ */
+add_action( 'init', function () {
+	$dir = __DIR__ . '/block';
+	$url = plugins_url( 'block', __FILE__ );
+
+	// Version each asset by its own file mtime so edits always bust the browser
+	// cache (editor script + styles). Falls back to the plugin version if the
+	// file can't be stat'd.
+	$ver = function ( $file ) use ( $dir ) {
+		$path  = $dir . '/' . $file;
+		$mtime = @filemtime( $path );
+		return $mtime ? (string) $mtime : HANGING_INDENT_VER;
+	};
+
+	wp_register_script(
+		'hanging-indent-editor',
+		$url . '/index.js',
+		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ),
+		$ver( 'index.js' ),
+		true
+	);
+
+	wp_register_style(
+		'hanging-indent-style',
+		$url . '/style.css',
+		array(),
+		$ver( 'style.css' )
+	);
+
+	wp_register_style(
+		'hanging-indent-editor-style',
+		$url . '/editor.css',
+		array( 'hanging-indent-style' ),
+		$ver( 'editor.css' )
+	);
+
+	wp_set_script_translations( 'hanging-indent-editor', 'hanging-indent' );
+
+	// render_callback layers numeric anchors onto the saved (static) list. The
+	// list is stored statically, so if this plugin is deactivated the markup
+	// still renders as a normal numbered bibliography — only the ids drop off.
+	register_block_type( $dir, array(
+		'render_callback' => 'hanging_indent_render',
+	) );
+} );
+
+/**
+ * Add id="1", id="2", … to each entry of a NUMBERED list so an article's
+ * citation links (e.g. .../post/#2) can jump to the matching reference. The
+ * ids echo the visible numbers; an optional Anchor prefix turns #2 into, say,
+ * #ref-2 for ids that are also valid CSS selectors.
+ *
+ * The saved markup is passed through unchanged for unnumbered lists, and the
+ * whole thing degrades gracefully: no processor, no attributes — just $content.
+ *
+ * @param array  $attributes Block attributes.
+ * @param string $content    Saved block markup (the <ol>/<ul> and its items).
+ * @return string
+ */
+function hanging_indent_render( $attributes, $content ) {
+	$list_type = isset( $attributes['listType'] ) ? $attributes['listType'] : 'numbered';
+
+	// Only numbered lists carry number-echoing anchors; unnumbered (author-date)
+	// lists aren't referenced by position, so leave them untouched.
+	if ( 'numbered' !== $list_type || '' === trim( (string) $content ) ) {
+		return $content;
+	}
+
+	if ( ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		return $content; // Pre-6.2 fallback: ship the list without ids.
+	}
+
+	$prefix = isset( $attributes['anchorPrefix'] ) ? sanitize_html_class( $attributes['anchorPrefix'] ) : '';
+
+	$tags = new WP_HTML_Tag_Processor( $content );
+	$n    = 0;
+	while ( $tags->next_tag( array( 'tag_name' => 'LI' ) ) ) {
+		if ( $tags->is_tag_closer() ) {
+			continue;
+		}
+		$n++;
+		$tags->set_attribute( 'id', $prefix . $n );
+	}
+
+	return $tags->get_updated_html();
+}

@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hanging-indent/hanging-indent",
+	"version": "1.0.0",
+	"title": "Hanging Indent",
+	"category": "text",
+	"icon": "editor-ol",
+	"description": "A numbered or unnumbered bibliography with proper hanging indents. Each entry's first line sits flush left; wrapped lines indent under the text. Numbered entries get an anchor echoing their number so citation links can jump to them.",
+	"keywords": [ "bibliography", "references", "citation", "hanging indent", "footnotes" ],
+	"textdomain": "hanging-indent",
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"className": true,
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalFontStyle": true,
+			"__experimentalFontWeight": true,
+			"__experimentalLetterSpacing": true,
+			"__experimentalTextTransform": true,
+			"__experimentalTextDecoration": true
+		}
+	},
+	"attributes": {
+		"entries": { "type": "string", "source": "html", "selector": ".hanging-indent", "multiline": "li", "default": "" },
+		"listType": { "type": "string", "default": "numbered" },
+		"indent": { "type": "number", "default": 2.5 },
+		"gap": { "type": "number", "default": 0.75 },
+		"anchorPrefix": { "type": "string", "default": "" }
+	},
+	"editorScript": "hanging-indent-editor",
+	"style": "hanging-indent-style",
+	"editorStyle": "hanging-indent-editor-style"
+}
