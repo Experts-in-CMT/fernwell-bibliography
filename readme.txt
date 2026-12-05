@@ -1,4 +1,4 @@
-=== Hanging Indent ===
+=== Fernwell Bibliography ===
 Contributors: cmtkennyb
 Tags: bibliography, references, citation, hanging indent, footnotes
 Requires at least: 6.4
@@ -12,7 +12,7 @@ A bibliography block with proper hanging indents, numbered or unnumbered, with a
 
 == Description ==
 
-Hanging Indent adds a Gutenberg block for bibliographies and reference lists, formatted the way academic writing expects: each entry's first line sits flush left and the wrapped lines hang in beneath the text.
+Fernwell Bibliography adds a Gutenberg block for bibliographies and reference lists, formatted the way academic writing expects: each entry's first line sits flush left and the wrapped lines hang in beneath the text.
 
 WordPress has no native way to do this, and faking it with spaces or line breaks falls apart the moment the text reflows. This block does it with real CSS, so the hang holds at any width, font size, or screen.
 
@@ -29,7 +29,7 @@ There is no build step and no external dependencies.
 
 1. Upload the `hanging-indent` folder to `/wp-content/plugins/`, or install the plugin through the Plugins screen in WordPress.
 2. Activate the plugin through the **Plugins** screen.
-3. In the post editor, add the **Hanging Indent** block and type or paste your references, one per line. Adjust the list style, indent, and spacing in the block's **Bibliography** panel.
+3. In the post editor, add the **Fernwell Bibliography** block and type or paste your references, one per line. Adjust the list style, indent, and spacing in the block's **Bibliography** panel.
 
 == Frequently Asked Questions ==
 

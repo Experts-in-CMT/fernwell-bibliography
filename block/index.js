@@ -81,23 +81,23 @@
 			{},
 			el(
 				PanelBody,
-				{ title: __( 'Bibliography', 'hanging-indent' ), initialOpen: true },
+				{ title: __( 'Bibliography', 'fernwell-bibliography' ), initialOpen: true },
 				el( SelectControl, {
-					label: __( 'List style', 'hanging-indent' ),
+					label: __( 'List style', 'fernwell-bibliography' ),
 					value: attrs.listType,
 					options: [
-						{ label: __( 'Numbered', 'hanging-indent' ), value: 'numbered' },
-						{ label: __( 'Unnumbered (hanging indent only)', 'hanging-indent' ), value: 'plain' }
+						{ label: __( 'Numbered', 'fernwell-bibliography' ), value: 'numbered' },
+						{ label: __( 'Unnumbered (hanging indent only)', 'fernwell-bibliography' ), value: 'plain' }
 					],
 					onChange: function ( v ) { setAttributes( { listType: v } ); }
 				} ),
 				attrs.listType !== 'plain'
 					? el( TextControl, {
-						label: __( 'Begin numbering at', 'hanging-indent' ),
+						label: __( 'Begin numbering at', 'fernwell-bibliography' ),
 						type: 'number',
 						min: 1,
 						value: attrs.start,
-						help: __( "The first entry's number (and its anchor). Use it to continue a list across sections.", 'hanging-indent' ),
+						help: __( "The first entry's number (and its anchor). Use it to continue a list across sections.", 'fernwell-bibliography' ),
 						onChange: function ( v ) {
 							var n = parseInt( v, 10 );
 							setAttributes( { start: ( isNaN( n ) || n < 1 ) ? 1 : n } );
@@ -105,11 +105,11 @@
 					} )
 					: null,
 				el( RangeControl, {
-					label: __( 'Indent depth (em)', 'hanging-indent' ),
+					label: __( 'Indent depth (em)', 'fernwell-bibliography' ),
 					// em is relative to the text size; at the usual 16px, 1in = 96px,
 					// so 0.5in = 48px = 3em. Show the live inch value as a guide.
 					help: sprintf(
-						__( 'How far wrapped lines hang in from the first line. ≈ %s in at a 16px text size (½ inch ≈ 3 em).', 'hanging-indent' ),
+						__( 'How far wrapped lines hang in from the first line. ≈ %s in at a 16px text size (½ inch ≈ 3 em).', 'fernwell-bibliography' ),
 						( Math.round( ( ( typeof attrs.indent === 'number' ? attrs.indent : 2.5 ) / 6 ) * 100 ) / 100 ).toFixed( 2 )
 					),
 					value: attrs.indent,
@@ -119,8 +119,8 @@
 					onChange: function ( v ) { setAttributes( { indent: typeof v === 'number' ? v : 2.5 } ); }
 				} ),
 				el( RangeControl, {
-					label: __( 'Block indent (em)', 'hanging-indent' ),
-					help: __( 'Indent the whole block, e.g. to line it up with your theme’s list indentation.', 'hanging-indent' ),
+					label: __( 'Block indent (em)', 'fernwell-bibliography' ),
+					help: __( 'Indent the whole block, e.g. to line it up with your theme’s list indentation.', 'fernwell-bibliography' ),
 					value: attrs.blockIndent,
 					min: 0,
 					max: 6,
@@ -128,7 +128,7 @@
 					onChange: function ( v ) { setAttributes( { blockIndent: typeof v === 'number' ? v : 0 } ); }
 				} ),
 				el( RangeControl, {
-					label: __( 'Space between entries (em)', 'hanging-indent' ),
+					label: __( 'Space between entries (em)', 'fernwell-bibliography' ),
 					value: attrs.gap,
 					min: 0,
 					max: 3,
@@ -137,8 +137,8 @@
 				} ),
 				attrs.listType !== 'plain'
 					? el( TextControl, {
-						label: __( 'Anchor prefix', 'hanging-indent' ),
-						help: __( 'Each entry gets an id echoing its number so citation links can jump to it. Leave blank for #1, #2, … or set e.g. “ref-” for #ref-1.', 'hanging-indent' ),
+						label: __( 'Anchor prefix', 'fernwell-bibliography' ),
+						help: __( 'Each entry gets an id echoing its number so citation links can jump to it. Leave blank for #1, #2, … or set e.g. “ref-” for #ref-1.', 'fernwell-bibliography' ),
 						value: attrs.anchorPrefix,
 						onChange: function ( v ) { setAttributes( { anchorPrefix: v } ); }
 					} )
@@ -154,8 +154,8 @@
 			start: lp.start,
 			value: attrs.entries,
 			onChange: function ( v ) { setAttributes( { entries: v } ); },
-			placeholder: __( 'Type or paste your references. Each new line becomes an entry.', 'hanging-indent' ),
-			'aria-label': __( 'Bibliography entries', 'hanging-indent' )
+			placeholder: __( 'Type or paste your references. Each new line becomes an entry.', 'fernwell-bibliography' ),
+			'aria-label': __( 'Bibliography entries', 'fernwell-bibliography' )
 		} );
 
 		return el( element.Fragment, {}, controls, el( 'div', blockProps, list ) );

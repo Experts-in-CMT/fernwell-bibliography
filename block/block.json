@@ -3,12 +3,12 @@
 	"apiVersion": 3,
 	"name": "hanging-indent/hanging-indent",
 	"version": "1.0.0",
-	"title": "Hanging Indent",
+	"title": "Fernwell Bibliography",
 	"category": "text",
 	"icon": "editor-ol",
 	"description": "A numbered or unnumbered bibliography with proper hanging indents. Each entry's first line sits flush left; wrapped lines indent under the text. Numbered entries get an anchor echoing their number so citation links can jump to them.",
 	"keywords": [ "bibliography", "references", "citation", "hanging indent", "footnotes" ],
-	"textdomain": "hanging-indent",
+	"textdomain": "fernwell-bibliography",
 	"supports": {
 		"anchor": true,
 		"html": false,
@@ -36,7 +36,7 @@
 		"gap": { "type": "number", "default": 0.75 },
 		"anchorPrefix": { "type": "string", "default": "" }
 	},
-	"editorScript": "hanging-indent-editor",
-	"style": "hanging-indent-style",
-	"editorStyle": "hanging-indent-editor-style"
+	"editorScript": "fernwell-bibliography-editor",
+	"style": "fernwell-bibliography-style",
+	"editorStyle": "fernwell-bibliography-editor-style"
 }

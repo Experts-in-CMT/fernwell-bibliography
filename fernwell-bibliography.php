@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Hanging Indent
+ * Plugin Name: Fernwell Bibliography
  * Description: A Hanging Indent block for bibliographies and reference lists. Numbered or unnumbered, with proper hanging indents, and an anchor on every numbered entry so citation links in your article can jump straight to it.
  * Version: 1.0.0
  * Author: Kenneth Raymond
@@ -8,16 +8,16 @@
  * Requires PHP: 7.4
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: hanging-indent
+ * Text Domain: fernwell-bibliography
  *
  * No build step: the editor script is authored in plain ES (global wp.* APIs),
  * registered here with explicit dependencies so load order is correct.
  *
- * @package HangingIndent
+ * @package FernwellBibliography
  */
 
 /*
- * Hanging Indent
+ * Fernwell Bibliography
  * Copyright (C) 2026 Kenneth Raymond
  *
  * This program is free software; you can redistribute it and/or modify
@@ -39,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HANGING_INDENT_VER', '1.0.0' );
+define( 'FERNWELL_BIBLIOGRAPHY_VER', '1.0.0' );
 
 /**
  * Register scripts/styles, then the block from its block.json.
@@ -52,44 +52,35 @@ add_action( 'init', function () {
 	$dir = __DIR__ . '/block';
 	$url = plugins_url( 'block', __FILE__ );
 
-	// Version each asset by its own file mtime so edits always bust the browser
-	// cache (editor script + styles). Falls back to the plugin version if the
-	// file can't be stat'd.
-	$ver = function ( $file ) use ( $dir ) {
-		$path  = $dir . '/' . $file;
-		$mtime = @filemtime( $path );
-		return $mtime ? (string) $mtime : HANGING_INDENT_VER;
-	};
-
 	wp_register_script(
-		'hanging-indent-editor',
+		'fernwell-bibliography-editor',
 		$url . '/index.js',
 		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ),
-		$ver( 'index.js' ),
+		FERNWELL_BIBLIOGRAPHY_VER,
 		true
 	);
 
 	wp_register_style(
-		'hanging-indent-style',
+		'fernwell-bibliography-style',
 		$url . '/style.css',
 		array(),
-		$ver( 'style.css' )
+		FERNWELL_BIBLIOGRAPHY_VER
 	);
 
 	wp_register_style(
-		'hanging-indent-editor-style',
+		'fernwell-bibliography-editor-style',
 		$url . '/editor.css',
-		array( 'hanging-indent-style' ),
-		$ver( 'editor.css' )
+		array( 'fernwell-bibliography-style' ),
+		FERNWELL_BIBLIOGRAPHY_VER
 	);
 
-	wp_set_script_translations( 'hanging-indent-editor', 'hanging-indent' );
+	wp_set_script_translations( 'fernwell-bibliography-editor', 'fernwell-bibliography' );
 
 	// render_callback layers numeric anchors onto the saved (static) list. The
 	// list is stored statically, so if this plugin is deactivated the markup
 	// still renders as a normal numbered bibliography — only the ids drop off.
 	register_block_type( $dir, array(
-		'render_callback' => 'hanging_indent_render',
+		'render_callback' => 'fernwell_bibliography_render',
 	) );
 } );
 
@@ -106,17 +97,13 @@ add_action( 'init', function () {
  * @param string $content    Saved block markup (the <ol>/<ul> and its items).
  * @return string
  */
-function hanging_indent_render( $attributes, $content ) {
+function fernwell_bibliography_render( $attributes, $content ) {
 	$list_type = isset( $attributes['listType'] ) ? $attributes['listType'] : 'numbered';
 
 	// Only numbered lists carry number-echoing anchors; unnumbered (author-date)
 	// lists aren't referenced by position, so leave them untouched.
 	if ( 'numbered' !== $list_type || '' === trim( (string) $content ) ) {
-		return $content;
-	}
-
-	if ( ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
-		return $content; // Pre-6.2 fallback: ship the list without ids.
+		return wp_kses_post( $content );
 	}
 
 	$prefix = isset( $attributes['anchorPrefix'] ) ? sanitize_html_class( $attributes['anchorPrefix'] ) : '';
@@ -138,5 +125,5 @@ function hanging_indent_render( $attributes, $content ) {
 		$tags->set_attribute( 'id', $prefix . $n );
 	}
 
-	return $tags->get_updated_html();
+	return wp_kses_post( $tags->get_updated_html() );
 }
