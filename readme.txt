@@ -27,7 +27,7 @@ There is no build step and no external dependencies.
 
 == Installation ==
 
-1. Upload the `hanging-indent` folder to `/wp-content/plugins/`, or install the plugin through the Plugins screen in WordPress.
+1. Upload the `fernwell-bibliography` folder to `/wp-content/plugins/`, or install the plugin through the Plugins screen in WordPress.
 2. Activate the plugin through the **Plugins** screen.
 3. In the post editor, add the **Fernwell Bibliography** block and type or paste your references, one per line. Adjust the list style, indent, and spacing in the block's **Bibliography** panel.
 
