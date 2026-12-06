@@ -4,7 +4,7 @@ Tags: bibliography, references, citation, hanging indent, footnotes
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,9 +60,13 @@ The bibliography still renders as an ordinary numbered or bulleted list, because
 == Screenshots ==
 
 1. A numbered bibliography with hanging indents in a post.
-2. The Bibliography panel: list style, begin numbering at, indent depth, block indent, space between entries, and the anchor prefix.
+2. The Bibliography panel: list style, begin numbering at, indent depth, block indent, space between entries, and the anchor prefix. Plus the standard Typography and Dimensions styles.
+3. The block in the inserter, and its empty state: type or paste your references, one entry per line.
 
 == Changelog ==
+
+= 1.0.1 =
+* Refined the plugin description.
 
 = 1.0.0 =
 * Initial release.
@@ -75,6 +79,9 @@ The bibliography still renders as an ordinary numbered or bulleted list, because
 * Static save with a render-time anchor pass, so content survives deactivation.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Documentation only; no functional changes.
 
 = 1.0.0 =
 Initial release.

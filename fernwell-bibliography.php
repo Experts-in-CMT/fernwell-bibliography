@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Fernwell Bibliography
- * Description: A Hanging Indent block for bibliographies and reference lists. Numbered or unnumbered, with proper hanging indents, and an anchor on every numbered entry so citation links in your article can jump straight to it.
- * Version: 1.0.0
+ * Description: A block for bibliographies and reference lists. Numbered or unnumbered, with proper hanging indents, and an anchor on every numbered entry so citation links in your article can jump straight to it.
+ * Version: 1.0.1
  * Author: Kenneth Raymond
  * Requires at least: 6.4
  * Requires PHP: 7.4
@@ -39,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FERNWELL_BIBLIOGRAPHY_VER', '1.0.0' );
+define( 'FERNWELL_BIBLIOGRAPHY_VER', '1.0.1' );
 
 /**
  * Register scripts/styles, then the block from its block.json.
